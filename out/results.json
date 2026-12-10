@@ -1,0 +1,1132 @@
+{
+ "cells": [
+  {
+   "middleware": "cyclonedds",
+   "qos": "best_effort",
+   "loss_pct": 0,
+   "n": 3,
+   "p50_ms_range": [
+    5.2865,
+    6.4785
+   ],
+   "p95_ms_range": [
+    5.914291,
+    7.682041
+   ],
+   "delivery_range": [
+    0.9991666666666666,
+    1.0
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.1,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 6.479,
+     "p95_ms": 7.682
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1199,
+     "delivery_ratio": 0.999,
+     "p50_ms": 5.29,
+     "p95_ms": 5.914
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1199,
+     "delivery_ratio": 0.999,
+     "p50_ms": 5.287,
+     "p95_ms": 6.285
+    }
+   ]
+  },
+  {
+   "middleware": "cyclonedds",
+   "qos": "best_effort",
+   "loss_pct": 1,
+   "n": 3,
+   "p50_ms_range": [
+    5.245916,
+    5.486833
+   ],
+   "p95_ms_range": [
+    6.306708,
+    7.971084
+   ],
+   "delivery_range": [
+    0.9833333333333333,
+    0.9933333333333333
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1190,
+     "delivery_ratio": 0.992,
+     "p50_ms": 5.246,
+     "p95_ms": 7.971
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1180,
+     "delivery_ratio": 0.983,
+     "p50_ms": 5.487,
+     "p95_ms": 7.551
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1192,
+     "delivery_ratio": 0.993,
+     "p50_ms": 5.284,
+     "p95_ms": 6.307
+    }
+   ]
+  },
+  {
+   "middleware": "cyclonedds",
+   "qos": "best_effort",
+   "loss_pct": 5,
+   "n": 3,
+   "p50_ms_range": [
+    5.286,
+    6.8665
+   ],
+   "p95_ms_range": [
+    6.02875,
+    8.104458
+   ],
+   "delivery_range": [
+    0.9483333333333334,
+    0.9583333333333334
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.101,
+     "sent": 1200,
+     "delivered": 1138,
+     "delivery_ratio": 0.948,
+     "p50_ms": 6.867,
+     "p95_ms": 8.104
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1150,
+     "delivery_ratio": 0.958,
+     "p50_ms": 5.293,
+     "p95_ms": 6.029
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.1,
+     "sent": 1200,
+     "delivered": 1148,
+     "delivery_ratio": 0.957,
+     "p50_ms": 5.286,
+     "p95_ms": 6.272
+    }
+   ]
+  },
+  {
+   "middleware": "cyclonedds",
+   "qos": "best_effort",
+   "loss_pct": 20,
+   "n": 3,
+   "p50_ms_range": [
+    5.2795,
+    5.897458
+   ],
+   "p95_ms_range": [
+    6.3505,
+    7.958
+   ],
+   "delivery_range": [
+    0.7591666666666667,
+    0.8116666666666666
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.211,
+     "sent": 1200,
+     "delivered": 911,
+     "delivery_ratio": 0.759,
+     "p50_ms": 5.897,
+     "p95_ms": 7.958
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 974,
+     "delivery_ratio": 0.812,
+     "p50_ms": 5.324,
+     "p95_ms": 6.351
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 6.125,
+     "sent": 1200,
+     "delivered": 969,
+     "delivery_ratio": 0.807,
+     "p50_ms": 5.279,
+     "p95_ms": 6.446
+    }
+   ]
+  },
+  {
+   "middleware": "cyclonedds",
+   "qos": "reliable",
+   "loss_pct": 0,
+   "n": 3,
+   "p50_ms_range": [
+    5.105458,
+    5.297333
+   ],
+   "p95_ms_range": [
+    5.6375,
+    6.914125
+   ],
+   "delivery_range": [
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.1,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.105,
+     "p95_ms": 5.638
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.293,
+     "p95_ms": 6.914
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.297,
+     "p95_ms": 6.441
+    }
+   ]
+  },
+  {
+   "middleware": "cyclonedds",
+   "qos": "reliable",
+   "loss_pct": 1,
+   "n": 3,
+   "p50_ms_range": [
+    5.090208,
+    5.490334
+   ],
+   "p95_ms_range": [
+    5.648125,
+    8.087958
+   ],
+   "delivery_range": [
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.101,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.09,
+     "p95_ms": 5.648
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.49,
+     "p95_ms": 8.088
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.304,
+     "p95_ms": 6.71
+    }
+   ]
+  },
+  {
+   "middleware": "cyclonedds",
+   "qos": "reliable",
+   "loss_pct": 5,
+   "n": 3,
+   "p50_ms_range": [
+    5.363875,
+    5.923667
+   ],
+   "p95_ms_range": [
+    13.744292,
+    60.400833
+   ],
+   "delivery_range": [
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.202,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.779,
+     "p95_ms": 14.429
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.924,
+     "p95_ms": 13.744
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.364,
+     "p95_ms": 60.401
+    }
+   ]
+  },
+  {
+   "middleware": "cyclonedds",
+   "qos": "reliable",
+   "loss_pct": 20,
+   "n": 3,
+   "p50_ms_range": [
+    5.911458,
+    7.20225
+   ],
+   "p95_ms_range": [
+    164.345333,
+    210.435375
+   ],
+   "delivery_range": [
+    0.9983333333333333,
+    1.0
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1198,
+     "delivery_ratio": 0.998,
+     "p50_ms": 7.202,
+     "p95_ms": 164.345
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.2,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 6.612,
+     "p95_ms": 210.118
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.911,
+     "p95_ms": 210.435
+    }
+   ]
+  },
+  {
+   "middleware": "fastdds",
+   "qos": "best_effort",
+   "loss_pct": 0,
+   "n": 3,
+   "p50_ms_range": [
+    5.336708,
+    5.808792
+   ],
+   "p95_ms_range": [
+    6.147791,
+    8.633375
+   ],
+   "delivery_range": [
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.2,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.379,
+     "p95_ms": 6.148
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.1,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.809,
+     "p95_ms": 8.633
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.1,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.337,
+     "p95_ms": 6.912
+    }
+   ]
+  },
+  {
+   "middleware": "fastdds",
+   "qos": "best_effort",
+   "loss_pct": 1,
+   "n": 3,
+   "p50_ms_range": [
+    5.313,
+    5.66975
+   ],
+   "p95_ms_range": [
+    6.468417,
+    8.498792
+   ],
+   "delivery_range": [
+    0.9808333333333333,
+    0.995
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.2,
+     "sent": 1200,
+     "delivered": 1194,
+     "delivery_ratio": 0.995,
+     "p50_ms": 5.392,
+     "p95_ms": 6.689
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.201,
+     "sent": 1200,
+     "delivered": 1177,
+     "delivery_ratio": 0.981,
+     "p50_ms": 5.67,
+     "p95_ms": 8.499
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.202,
+     "sent": 1200,
+     "delivered": 1187,
+     "delivery_ratio": 0.989,
+     "p50_ms": 5.313,
+     "p95_ms": 6.468
+    }
+   ]
+  },
+  {
+   "middleware": "fastdds",
+   "qos": "best_effort",
+   "loss_pct": 5,
+   "n": 3,
+   "p50_ms_range": [
+    5.108125,
+    5.359333
+   ],
+   "p95_ms_range": [
+    5.458042,
+    7.106792
+   ],
+   "delivery_range": [
+    0.9341666666666667,
+    0.9516666666666667
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.201,
+     "sent": 1200,
+     "delivered": 1142,
+     "delivery_ratio": 0.952,
+     "p50_ms": 5.108,
+     "p95_ms": 5.458
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.1,
+     "sent": 1200,
+     "delivered": 1121,
+     "delivery_ratio": 0.934,
+     "p50_ms": 5.359,
+     "p95_ms": 7.107
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.1,
+     "sent": 1200,
+     "delivered": 1128,
+     "delivery_ratio": 0.94,
+     "p50_ms": 5.335,
+     "p95_ms": 6.457
+    }
+   ]
+  },
+  {
+   "middleware": "fastdds",
+   "qos": "best_effort",
+   "loss_pct": 20,
+   "n": 3,
+   "p50_ms_range": [
+    5.169125,
+    5.363792
+   ],
+   "p95_ms_range": [
+    7.115083,
+    7.858833
+   ],
+   "delivery_range": [
+    0.7316666666666667,
+    0.81
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.202,
+     "sent": 1200,
+     "delivered": 878,
+     "delivery_ratio": 0.732,
+     "p50_ms": 5.169,
+     "p95_ms": 7.253
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 2.106,
+     "sent": 1200,
+     "delivered": 972,
+     "delivery_ratio": 0.81,
+     "p50_ms": 5.364,
+     "p95_ms": 7.115
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.2,
+     "sent": 1200,
+     "delivered": 890,
+     "delivery_ratio": 0.742,
+     "p50_ms": 5.334,
+     "p95_ms": 7.859
+    }
+   ]
+  },
+  {
+   "middleware": "fastdds",
+   "qos": "reliable",
+   "loss_pct": 0,
+   "n": 3,
+   "p50_ms_range": [
+    5.439334,
+    6.105209
+   ],
+   "p95_ms_range": [
+    6.894458,
+    8.285708
+   ],
+   "delivery_range": [
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.101,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 6.105,
+     "p95_ms": 8.286
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.101,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.543,
+     "p95_ms": 7.27
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.101,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.439,
+     "p95_ms": 6.894
+    }
+   ]
+  },
+  {
+   "middleware": "fastdds",
+   "qos": "reliable",
+   "loss_pct": 1,
+   "n": 3,
+   "p50_ms_range": [
+    5.421625,
+    6.663542
+   ],
+   "p95_ms_range": [
+    15.788792,
+    75.231709
+   ],
+   "delivery_range": [
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.201,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 6.664,
+     "p95_ms": 75.232
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.201,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.427,
+     "p95_ms": 24.237
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.1,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.422,
+     "p95_ms": 15.789
+    }
+   ]
+  },
+  {
+   "middleware": "fastdds",
+   "qos": "reliable",
+   "loss_pct": 5,
+   "n": 3,
+   "p50_ms_range": [
+    5.457792,
+    6.124708
+   ],
+   "p95_ms_range": [
+    223.877917,
+    320.916875
+   ],
+   "delivery_range": [
+    0.9991666666666666,
+    1.0
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.201,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 6.125,
+     "p95_ms": 283.824
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.1,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.691,
+     "p95_ms": 223.878
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.201,
+     "sent": 1200,
+     "delivered": 1199,
+     "delivery_ratio": 0.999,
+     "p50_ms": 5.458,
+     "p95_ms": 320.917
+    }
+   ]
+  },
+  {
+   "middleware": "fastdds",
+   "qos": "reliable",
+   "loss_pct": 20,
+   "n": 3,
+   "p50_ms_range": [
+    27.519,
+    72.462875
+   ],
+   "p95_ms_range": [
+    420.583417,
+    422.522834
+   ],
+   "delivery_range": [
+    0.975,
+    0.9891666666666666
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.1,
+     "sent": 1200,
+     "delivered": 1170,
+     "delivery_ratio": 0.975,
+     "p50_ms": 70.868,
+     "p95_ms": 420.583
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 1.103,
+     "sent": 1200,
+     "delivered": 1175,
+     "delivery_ratio": 0.979,
+     "p50_ms": 27.519,
+     "p95_ms": 422.523
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.2,
+     "sent": 1200,
+     "delivered": 1187,
+     "delivery_ratio": 0.989,
+     "p50_ms": 72.463,
+     "p95_ms": 421.928
+    }
+   ]
+  },
+  {
+   "middleware": "zenoh",
+   "qos": "best_effort",
+   "loss_pct": 0,
+   "n": 3,
+   "p50_ms_range": [
+    5.586292,
+    5.898583
+   ],
+   "p95_ms_range": [
+    7.690834,
+    8.605
+   ],
+   "delivery_range": [
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.899,
+     "p95_ms": 8.348
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.878,
+     "p95_ms": 8.605
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.586,
+     "p95_ms": 7.691
+    }
+   ]
+  },
+  {
+   "middleware": "zenoh",
+   "qos": "best_effort",
+   "loss_pct": 1,
+   "n": 3,
+   "p50_ms_range": [
+    5.376833,
+    5.971458
+   ],
+   "p95_ms_range": [
+    7.332,
+    8.022125
+   ],
+   "delivery_range": [
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.377,
+     "p95_ms": 7.332
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.971,
+     "p95_ms": 8.022
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.603,
+     "p95_ms": 7.927
+    }
+   ]
+  },
+  {
+   "middleware": "zenoh",
+   "qos": "best_effort",
+   "loss_pct": 5,
+   "n": 3,
+   "p50_ms_range": [
+    5.7405,
+    6.280042
+   ],
+   "p95_ms_range": [
+    28.68275,
+    60.340416
+   ],
+   "delivery_range": [
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 6.28,
+     "p95_ms": 28.683
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 6.111,
+     "p95_ms": 60.211
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.74,
+     "p95_ms": 60.34
+    }
+   ]
+  },
+  {
+   "middleware": "zenoh",
+   "qos": "best_effort",
+   "loss_pct": 20,
+   "n": 3,
+   "p50_ms_range": [
+    6.736875,
+    8.577458
+   ],
+   "p95_ms_range": [
+    446.394583,
+    621.318209
+   ],
+   "delivery_range": [
+    0.9591666666666666,
+    0.9758333333333333
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1168,
+     "delivery_ratio": 0.973,
+     "p50_ms": 7.97,
+     "p95_ms": 446.395
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1151,
+     "delivery_ratio": 0.959,
+     "p50_ms": 8.577,
+     "p95_ms": 621.318
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1171,
+     "delivery_ratio": 0.976,
+     "p50_ms": 6.737,
+     "p95_ms": 455.502
+    }
+   ]
+  },
+  {
+   "middleware": "zenoh",
+   "qos": "reliable",
+   "loss_pct": 0,
+   "n": 3,
+   "p50_ms_range": [
+    5.545875,
+    6.2915
+   ],
+   "p95_ms_range": [
+    7.466375,
+    8.185625
+   ],
+   "delivery_range": [
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 6.292,
+     "p95_ms": 8.186
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.842,
+     "p95_ms": 7.935
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.546,
+     "p95_ms": 7.466
+    }
+   ]
+  },
+  {
+   "middleware": "zenoh",
+   "qos": "reliable",
+   "loss_pct": 1,
+   "n": 3,
+   "p50_ms_range": [
+    5.510583,
+    5.625417
+   ],
+   "p95_ms_range": [
+    8.011416,
+    8.406084
+   ],
+   "delivery_range": [
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.625,
+     "p95_ms": 8.38
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.58,
+     "p95_ms": 8.011
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.511,
+     "p95_ms": 8.406
+    }
+   ]
+  },
+  {
+   "middleware": "zenoh",
+   "qos": "reliable",
+   "loss_pct": 5,
+   "n": 3,
+   "p50_ms_range": [
+    5.619792,
+    5.812042
+   ],
+   "p95_ms_range": [
+    13.242,
+    60.517125
+   ],
+   "delivery_range": [
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.812,
+     "p95_ms": 13.242
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.62,
+     "p95_ms": 60.464
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1200,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.631,
+     "p95_ms": 60.517
+    }
+   ]
+  },
+  {
+   "middleware": "zenoh",
+   "qos": "reliable",
+   "loss_pct": 20,
+   "n": 3,
+   "p50_ms_range": [
+    7.34425,
+    11.914292
+   ],
+   "p95_ms_range": [
+    385.227708,
+    647.729958
+   ],
+   "delivery_range": [
+    0.9541666666666667,
+    0.9741666666666666
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1168,
+     "delivery_ratio": 0.973,
+     "p50_ms": 11.914,
+     "p95_ms": 591.691
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1145,
+     "delivery_ratio": 0.954,
+     "p50_ms": 7.504,
+     "p95_ms": 647.73
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.0,
+     "sent": 1200,
+     "delivered": 1169,
+     "delivery_ratio": 0.974,
+     "p50_ms": 7.344,
+     "p95_ms": 385.228
+    }
+   ]
+  }
+ ]
+}

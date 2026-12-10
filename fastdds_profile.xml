@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Week 2: shorter heartbeat for every DataWriter (Fast DDS 2.14.7, default heartbeatPeriod is 3 s per
+     https://fast-dds.docs.eprosima.com/en/v2.14.7/fastdds/xml_configuration/datawriter.html, read 2026-12-10).
+     15 ms is under one 20 Hz period (50 ms) so a lost sample is NACKed before the next command. -->
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <data_writer profile_name="ddsbench_short_heartbeat" is_default_profile="true">
+    <times>
+      <heartbeatPeriod>
+        <sec>0</sec>
+        <nanosec>15000000</nanosec>
+      </heartbeatPeriod>
+    </times>
+  </data_writer>
+</profiles>
