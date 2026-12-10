@@ -1,0 +1,264 @@
+{
+ "criterion": {
+  "p95_ms_median_max": 100.0,
+  "wilson_lower_min": 0.999,
+  "loss_model": "L2"
+ },
+ "verdict": "continue",
+ "passing_configs": [
+  "cyc_rel_d100",
+  "fast_hb_d100",
+  "fast_hb50_d100"
+ ],
+ "cells": [
+  {
+   "config": "cyc_rel_d100",
+   "loss_model": "L2",
+   "n": 5,
+   "sent_total": 12000,
+   "delivered_total": 12000,
+   "delivery_pooled": 1.0,
+   "delivery_wilson_lower": 0.9996799808715855,
+   "p50_ms_median": 6.527459,
+   "p95_ms_median": 18.362333,
+   "p50_ms_range": [
+    5.213083,
+    7.161833
+   ],
+   "p95_ms_range": [
+    8.479333,
+    119.563416
+   ],
+   "p95_ms_max": 119.563416,
+   "tx_bytes_median": 532027,
+   "delivery_range": [
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.0,
+     "copies_received": 2400,
+     "tx_bytes": 532027,
+     "sent": 2400,
+     "delivered": 2400,
+     "delivery_ratio": 1.0,
+     "p50_ms": 7.0639,
+     "p95_ms": 8.4793
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.1,
+     "copies_received": 2400,
+     "tx_bytes": 526628,
+     "sent": 2400,
+     "delivered": 2400,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.6144,
+     "p95_ms": 119.5634
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.1,
+     "copies_received": 2400,
+     "tx_bytes": 532706,
+     "sent": 2400,
+     "delivered": 2400,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.2131,
+     "p95_ms": 18.3623
+    },
+    {
+     "rep": 4,
+     "match_wait_s": 0.101,
+     "copies_received": 2400,
+     "tx_bytes": 529205,
+     "sent": 2400,
+     "delivered": 2400,
+     "delivery_ratio": 1.0,
+     "p50_ms": 7.1618,
+     "p95_ms": 17.5755
+    },
+    {
+     "rep": 5,
+     "match_wait_s": 0.101,
+     "copies_received": 2400,
+     "tx_bytes": 533709,
+     "sent": 2400,
+     "delivered": 2400,
+     "delivery_ratio": 1.0,
+     "p50_ms": 6.5275,
+     "p95_ms": 76.4641
+    }
+   ],
+   "passes": true
+  },
+  {
+   "config": "fast_hb_d100",
+   "loss_model": "L2",
+   "n": 5,
+   "sent_total": 12000,
+   "delivered_total": 12000,
+   "delivery_pooled": 1.0,
+   "delivery_wilson_lower": 0.9996799808715855,
+   "p50_ms_median": 6.072667,
+   "p95_ms_median": 31.938541,
+   "p50_ms_range": [
+    5.263333,
+    7.010958
+   ],
+   "p95_ms_range": [
+    13.49575,
+    40.699459
+   ],
+   "p95_ms_max": 40.699459,
+   "tx_bytes_median": 1471584,
+   "delivery_range": [
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.201,
+     "copies_received": 2400,
+     "tx_bytes": 1475466,
+     "sent": 2400,
+     "delivered": 2400,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.2633,
+     "p95_ms": 13.4957
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.202,
+     "copies_received": 2400,
+     "tx_bytes": 1447118,
+     "sent": 2400,
+     "delivered": 2400,
+     "delivery_ratio": 1.0,
+     "p50_ms": 6.7373,
+     "p95_ms": 40.6995
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.102,
+     "copies_received": 2400,
+     "tx_bytes": 1467676,
+     "sent": 2400,
+     "delivered": 2400,
+     "delivery_ratio": 1.0,
+     "p50_ms": 7.011,
+     "p95_ms": 17.637
+    },
+    {
+     "rep": 4,
+     "match_wait_s": 0.201,
+     "copies_received": 2400,
+     "tx_bytes": 1471584,
+     "sent": 2400,
+     "delivered": 2400,
+     "delivery_ratio": 1.0,
+     "p50_ms": 6.0727,
+     "p95_ms": 31.9385
+    },
+    {
+     "rep": 5,
+     "match_wait_s": 0.203,
+     "copies_received": 2400,
+     "tx_bytes": 1487624,
+     "sent": 2400,
+     "delivered": 2400,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.6697,
+     "p95_ms": 37.7458
+    }
+   ],
+   "passes": true
+  },
+  {
+   "config": "fast_hb50_d100",
+   "loss_model": "L2",
+   "n": 5,
+   "sent_total": 12000,
+   "delivered_total": 12000,
+   "delivery_pooled": 1.0,
+   "delivery_wilson_lower": 0.9996799808715855,
+   "p50_ms_median": 5.57,
+   "p95_ms_median": 54.642417,
+   "p50_ms_range": [
+    5.282167,
+    7.293709
+   ],
+   "p95_ms_range": [
+    28.155667,
+    100.31475
+   ],
+   "p95_ms_max": 100.31475,
+   "tx_bytes_median": 1049706,
+   "delivery_range": [
+    1.0,
+    1.0
+   ],
+   "runs": [
+    {
+     "rep": 1,
+     "match_wait_s": 0.2,
+     "copies_received": 2400,
+     "tx_bytes": 1026824,
+     "sent": 2400,
+     "delivered": 2400,
+     "delivery_ratio": 1.0,
+     "p50_ms": 7.2937,
+     "p95_ms": 67.4657
+    },
+    {
+     "rep": 2,
+     "match_wait_s": 0.202,
+     "copies_received": 2400,
+     "tx_bytes": 1049706,
+     "sent": 2400,
+     "delivered": 2400,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.7639,
+     "p95_ms": 38.064
+    },
+    {
+     "rep": 3,
+     "match_wait_s": 0.203,
+     "copies_received": 2400,
+     "tx_bytes": 1051520,
+     "sent": 2400,
+     "delivered": 2400,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.2822,
+     "p95_ms": 54.6424
+    },
+    {
+     "rep": 4,
+     "match_wait_s": 0.2,
+     "copies_received": 2400,
+     "tx_bytes": 1049550,
+     "sent": 2400,
+     "delivered": 2400,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.57,
+     "p95_ms": 100.3148
+    },
+    {
+     "rep": 5,
+     "match_wait_s": 1.707,
+     "copies_received": 2400,
+     "tx_bytes": 1052752,
+     "sent": 2400,
+     "delivered": 2400,
+     "delivery_ratio": 1.0,
+     "p50_ms": 5.4818,
+     "p95_ms": 28.1557
+    }
+   ],
+   "passes": true
+  }
+ ]
+}

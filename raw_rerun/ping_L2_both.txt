@@ -1,0 +1,5 @@
+PING ddsbench-ros2-rx (172.22.0.3) 56(84) bytes of data.
+
+--- ddsbench-ros2-rx ping statistics ---
+1000 packets transmitted, 939 received, 6.1% packet loss, time 20043ms
+rtt min/avg/max/mdev = 10.018/11.816/20.155/1.158 ms

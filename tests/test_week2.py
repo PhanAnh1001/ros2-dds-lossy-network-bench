@@ -30,6 +30,14 @@ class Week2Test(unittest.TestCase):
                          [("cyc_be_rep5", "L1", 1), ("cyc_rel_d10", "L2", 2)])
         self.assertEqual(cells[1]["delivered_total"], 4)
 
+    def test_rerun_raw_gives_12000_of_12000(self) -> None:
+        raw = Path(__file__).resolve().parents[1] / "raw_rerun"
+        cells = build(raw)["cells"]
+        self.assertEqual(len(cells), 3)
+        for c in cells:
+            self.assertEqual((c["delivered_total"], c["sent_total"]), (12000, 12000))
+            self.assertGreater(c["tx_bytes_median"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

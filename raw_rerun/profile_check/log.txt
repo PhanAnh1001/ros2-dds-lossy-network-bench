@@ -1,0 +1,17 @@
+== FASTRTPS_DEFAULT_PROFILES_FILE=profile_check/broken.xml
+[37;1m2026-12-10 14:11:12.985 [31;1m[[37;1mXMLPARSER[31;1m Error] [37m<sec> getXMLInt XML_ERROR![34;1m -> Function [36mgetXMLInt[m
+[37;1m2026-12-10 14:11:12.986 [31;1m[[37;1mXMLPARSER[31;1m Error] [37m<heartbeatPeriod> getXMLInt XML_ERROR![34;1m -> Function [36mgetXMLDuration[m
+[37;1m2026-12-10 14:11:12.986 [31;1m[[37;1mXMLPARSER[31;1m Error] [37mError parsing publisher profile[34;1m -> Function [36mparseXMLPublisherProf[m
+[37;1m2026-12-10 14:11:12.986 [31;1m[[37;1mXMLPARSER[31;1m Error] [37mError parsing profile's tag data_writer[34;1m -> Function [36mparseProfiles[m
+[37;1m2026-12-10 14:11:12.986 [31;1m[[37;1mXMLPARSER[31;1m Error] [37mError parsing '/work/profile_check/broken.xml'[34;1m -> Function [36mloadXMLFile[m
+rc=0
+== FASTRTPS_DEFAULT_PROFILES_FILE=fastdds_profile.xml
+rc=0
+== FASTRTPS_DEFAULT_PROFILES_FILE=fastdds_profile_hb50.xml
+rc=0
+== FASTDDS_DEFAULT_PROFILES_FILE=profile_check/broken.xml
+rc=0
+== FASTDDS_DEFAULT_PROFILES_FILE=fastdds_profile.xml
+rc=0
+== FASTDDS_DEFAULT_PROFILES_FILE=fastdds_profile_hb50.xml
+rc=0

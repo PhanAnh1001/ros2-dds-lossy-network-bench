@@ -1,0 +1,2 @@
+<?xml version="1.0"?>
+<profiles><data_writer profile_name="x" is_default_profile="true"><times><heartbeatPeriod><sec>zero</sec></heartbeatPeriod></times></data_writer></profiles>

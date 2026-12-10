@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Week 2: shorter heartbeat for every DataWriter (Fast DDS 2.14.7, default heartbeatPeriod is 3 s per
+     https://fast-dds.docs.eprosima.com/en/v2.14.7/fastdds/xml_configuration/datawriter.html, read 2026-12-10).
+     50 ms = one 20 Hz period; rerun compares its bandwidth and tail latency with 15 ms. -->
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <data_writer profile_name="ddsbench_heartbeat_50ms" is_default_profile="true">
+    <times>
+      <heartbeatPeriod>
+        <sec>0</sec>
+        <nanosec>50000000</nanosec>
+      </heartbeatPeriod>
+    </times>
+  </data_writer>
+</profiles>
