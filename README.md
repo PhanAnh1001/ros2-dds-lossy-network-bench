@@ -1,26 +1,68 @@
-# ROS 2 middleware under emulated packet loss: Fast DDS, Cyclone DDS, Zenoh
+# ROS 2 under bursty packet loss: p95 latency of Fast DDS, Cyclone DDS and Zenoh
 
-## Summary
+**Under emulated 5 % burst loss (Gilbert model, both directions, `tc netem`), reliable QoS with history depth 100 delivered 12,000/12,000 commands per config with median p95 latency of 18.4 ms (Cyclone DDS), 31.9 ms (Fast DDS, 15 ms heartbeat) and 54.6 ms (Fast DDS, 50 ms heartbeat). With the Fast DDS default heartbeat (3 s), p95 was 1478.6 ms in the smaller week 2 run (3000 messages).** Emulated loss in Docker on one machine, not real Wi-Fi.
 
-- **Purpose:** measure one-way latency (p50/p95) and delivery ratio of a small command topic (64 B at 20 Hz, similar to `cmd_vel`) for three ROS 2 Jazzy middlewares (Fast DDS, Cyclone DDS, Zenoh) when packets are dropped by Linux `tc netem`. Context: a service robot commanded remotely over flaky Wi-Fi.
-- **Week 1 (uniform loss on the talker egress only; 3 middlewares x 2 QoS x 4 loss levels; n = 3 runs x 60 s per cell; 72/72 runs completed):**
-  - At 5 % loss, reliable p95 was 13.7-60.4 ms for Cyclone DDS and 223.9-320.9 ms for Fast DDS with default settings.
-  - DDS best_effort kept p95 under 9 ms at every loss level but lost roughly the configured fraction (93.4-95.8 % delivered at 5 %).
-  - Zenoh ran in client mode over TCP through a router, so even best_effort was retransmitted. At 20 % loss its p95 was 385.2-647.7 ms and it lost 2.4-4.6 % of messages.
-- **Week 2 (bursty Gilbert loss and uniform loss, applied in both directions; 6 configs x 2 loss models; n = 5 runs x 30 s per cell; 60/60 runs completed):**
-  - Under ~5 % burst loss, Cyclone DDS reliable with history depth 100 (p95 16.6 ms) and Fast DDS reliable depth 100 with a 15 ms heartbeat (p95 11.9 ms) both delivered 3000/3000 messages.
-  - Fast DDS reliable depth 100 with the default 3 s heartbeat delivered 3000/3000 but with p95 1478.6 ms.
-  - Sending each command 5 times 10 ms apart on best_effort delivered only 98.13 % under burst loss.
-  - The pre-registered criterion (p95 <= 100 ms and Wilson 95 % lower bound of delivery >= 99.9 %) was not met by any config. This is a sample-size design error: with 3000 messages and zero losses the Wilson lower bound is at most 99.87 %, so the criterion could not be met even by a perfect config (about 3840 loss-free messages are needed). We report it as is.
-- **Rerun, main result (L2 burst loss only; 3 configs, all reliable depth 100; n = 5 runs x 120 s = 12,000 messages per cell; 15/15 runs completed):**
-  - All three configs delivered 12,000/12,000 messages (Wilson 95 % lower bound 99.97 %), so the pre-registered criterion (median p95 <= 100 ms and lower bound >= 99.9 %) is met by all three. This fixes the week 2 sample-size error; the week 2 numbers below are kept as history.
-  - Median p95 (min-max over 5 runs): Cyclone DDS 18.4 ms (8.5-119.6), Fast DDS heartbeat 15 ms 31.9 ms (13.5-40.7), Fast DDS heartbeat 50 ms 54.6 ms (28.2-100.3). Only the 15 ms heartbeat kept every run under 100 ms.
-  - Talker bytes sent per 120 s run (median): 0.53 MB Cyclone, 1.47 MB heartbeat 15 ms, 1.05 MB heartbeat 50 ms.
-  - That a short heartbeat fixes Fast DDS reliable over lossy links is **not new**: [arXiv:2508.11366](https://arxiv.org/abs/2508.11366) already tunes it. What this repo adds is listed in [Related work and what is new](#related-work-and-what-is-new).
-  - Fast DDS 2.14.7 (ROS 2 Jazzy) reads only `FASTRTPS_DEFAULT_PROFILES_FILE` and silently ignores `FASTDDS_DEFAULT_PROFILES_FILE` (checked with a deliberately broken XML file).
-- **Recommended QoS (conditional on emulated loss, not yet validated on real Wi-Fi):** velocity commands on best_effort with a stop watchdog on the robot; must-arrive commands (emergency stop, mode change) on reliable with depth >= 100, and on Fast DDS also a short heartbeat (15-50 ms, set through `FASTRTPS_DEFAULT_PROFILES_FILE`; see also arXiv:2508.11366). Do not raise depth on Fast DDS without shortening the heartbeat.
-- **Main limitations:** netem inside Docker Desktop on a single machine, not real Wi-Fi; week 1 dropped packets in one direction only; every link has a 5 ms base delay.
-- **Reproduce:** `docker build`, `./run_matrix.sh 3 60` (week 1, about 100 min), `./run_week2.sh 5 30` (week 2, about 52 min) and the rerun command (about 36 min), then the analysis scripts. See [Reproduce](#reproduce).
+Context: a robot commanded remotely over flaky Wi-Fi; topic of 64 B at 20 Hz (like `cmd_vel`), ROS 2 Jazzy.
+
+## Key results
+
+Main result (rerun): L2 burst loss, reliable depth 100, 5 runs x 120 s = 12,000 messages per config, 0/15 failed runs. Per-run data: [out/results_rerun.json](out/results_rerun.json).
+
+| Config | p95 median (ms) | p95 min-max over 5 runs (ms) | Delivered | Wilson 95 % lower bound | Talker bytes per run (median) |
+|---|---|---|---|---|---|
+| Cyclone DDS | **18.4** | 8.5-119.6 | 12000/12000 | 99.97 % | 0.53 MB |
+| Fast DDS, heartbeat 15 ms | **31.9** | 13.5-40.7 | 12000/12000 | 99.97 % | 1.47 MB |
+| Fast DDS, heartbeat 50 ms | **54.6** | 28.2-100.3 | 12000/12000 | 99.97 % | 1.05 MB |
+
+Pre-registered criterion (median p95 <= 100 ms and Wilson lower bound >= 99.9 %): met by all three. Only the 15 ms heartbeat kept every run under 100 ms; with 5 runs per cell this tail ranking is not firm.
+
+Supporting findings (earlier, smaller runs, see [Week 1](#week-1-results) and [Week 2](#week-2-results)):
+
+- Fast DDS reliable at defaults, 5 % uniform loss: p95 223.9-320.9 ms vs Cyclone DDS 13.7-60.4 ms (week 1, n = 3 x 60 s).
+- Sending each command 5 times on best_effort delivered only 98.13 % under burst loss (week 2): repetition does not replace reliable QoS.
+- Fast DDS 2.14.7 (Jazzy) reads only `FASTRTPS_DEFAULT_PROFILES_FILE` and silently ignores `FASTDDS_DEFAULT_PROFILES_FILE` (checked with a deliberately broken XML).
+
+## What is new vs prior work
+
+Checked 2026-12-10.
+
+- [arXiv:2508.11366](https://arxiv.org/abs/2508.11366) (2025) already tunes the Fast DDS heartbeat over lossy wireless and reports delivery vs packet error rate, **without latency percentiles**. The heartbeat fix itself is not new here.
+- [arXiv:2309.07496](https://arxiv.org/abs/2309.07496) compares Cyclone DDS, Zenoh and MQTT over real links without controlled loss and reports means only; [arXiv:2407.03091](https://arxiv.org/abs/2407.03091) (mesh Wi-Fi) has no p95; [arXiv:2505.02734](https://arxiv.org/abs/2505.02734) is Ethernet only.
+- **Added here:** p95 tail latency under controlled bursty loss in both directions, Cyclone vs tuned Fast DDS side by side, talker byte overhead, per-run raw data, a pre-registered criterion, scripts to rerun; plus the `FASTDDS_DEFAULT_PROFILES_FILE` pitfall.
+
+## Practical takeaway (conditional on emulated loss)
+
+- Velocity commands: best_effort plus a stop watchdog on the robot.
+- Must-arrive commands (e-stop, mode change): reliable, depth >= 100; on Fast DDS also a short heartbeat (15-50 ms) set via `FASTRTPS_DEFAULT_PROFILES_FILE`.
+- Do not raise depth on Fast DDS without shortening the heartbeat.
+
+## Reproduce
+
+Needs Docker (Docker Desktop on macOS works) and Python 3.10+. Main result, about 36 min:
+
+```sh
+docker build -t ddsbench-ros2:week1 . && docker network create ddsbench-ros2-net
+CONFIGS_OVERRIDE="cyc_rel_d100 fast_hb_d100 fast_hb50_d100" LOSS_MODELS=L2 RAW_NAME=raw_rerun ROTATE=1 \
+  ./run_week2.sh 5 120
+python3 -I analyze_week2.py raw_rerun out --rerun
+```
+
+Week 1 (`./run_matrix.sh 3 60`, about 100 min) and week 2 (`./run_week2.sh 5 30`, about 52 min): see [Reproduce (full details)](#reproduce-full-details). Original host: shared 10-core Apple Silicon machine, Docker Desktop 29.9.2, containers limited to 1 CPU and 1 GB each. Unit tests (no ROS/Docker): `python3 -m pytest -q tests`.
+
+## Limitations
+
+- `tc netem` inside Docker Desktop on one machine, not real Wi-Fi: no jitter, roaming or rate adaptation; every link has 5 ms added delay.
+- Small samples: n = 3 (week 1), n = 5 (week 2, rerun). Only the rerun's three L2 cells support a >= 99.9 % delivery claim.
+- Shared host with other containers; ranges may be widened by background load.
+- Zenoh ran only in client mode over TCP via a router; Zenoh peer over UDP, large topics and other heartbeat values were not tested.
+
+## License and data
+
+Code and results: MIT ([LICENSE](LICENSE)). All data is generated by the scripts; raw per-run data for week 2 and the rerun is included, week 1 only as aggregated per-run summaries.
+
+## Details
+
+The sections below are the full write-up behind the summary above.
 
 ## Design
 
@@ -172,7 +214,7 @@ These are conditional recommendations from netem emulation (5 ms base delay, uni
 - At ~0-1 % uniform loss any middleware works; Fast DDS reliable at defaults already showed p95 16-75 ms at 1 %.
 - At 20 % uniform loss, Zenoh in client-over-TCP mode had p95 385-648 ms and still lost 2-5 %; Zenoh peer mode over UDP was not tested.
 
-## Limitations
+## Limitations (details)
 
 - Emulated loss with `tc netem` inside Docker Desktop on one machine, not real Wi-Fi. No jitter, roaming or rate adaptation.
 - Week 1 dropped packets only on the talker egress (ACK/NACK not lost); week 2 dropped in both directions.
@@ -184,7 +226,7 @@ These are conditional recommendations from netem emulation (5 ms base delay, uni
 - Week 1 raw per-run JSON is not shipped; only the aggregated [out/results.json](out/results.json) (which keeps every run's summary).
 - Failures: 0/72 (week 1), 0/60 (week 2) and 0/15 (rerun) runs failed. Issues fixed during small pilot runs before the main matrices: macOS bash 3.2 has no associative arrays; Zenoh peer mode received 0/100 messages; starting the router with `nohup ... &` inside `docker exec` broke client sessions, replaced with `docker exec -d` plus a 4 s wait.
 
-## Reproduce
+## Reproduce (full details)
 
 Requires Docker (Docker Desktop on macOS works) and, for the analysis, Python 3.10+ (`matplotlib` only for the week 2 chart).
 
@@ -214,6 +256,6 @@ Checked 2026-12-10.
 - [arXiv:2505.02734](https://arxiv.org/abs/2505.02734): Fast DDS versus Zenoh over Ethernet.
 - **What is new here:** p95/tail latency under controlled bursty (Gilbert-Elliott via `netem`) loss in both directions, side by side for Cyclone DDS and Fast DDS configurations, with talker byte overhead, per-run raw data and reproducible scripts; plus the observation that Fast DDS 2.14.7 ignores `FASTDDS_DEFAULT_PROFILES_FILE`. This is still emulated loss, not real Wi-Fi.
 
-## License
+## License (details)
 
 MIT, see [LICENSE](LICENSE).
